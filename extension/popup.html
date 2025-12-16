@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crypto Wallet Checker</title>
+  <style>
+    body {
+      width: 400px;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #1f2937;
+      color: white;
+    }
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #374151;
+      border-radius: 6px;
+      background: #111827;
+      color: white;
+      box-sizing: border-box;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #3b82f6;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button:hover {
+      background: #2563eb;
+    }
+    button:disabled {
+      background: #4b5563;
+      cursor: not-allowed;
+    }
+    .result {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 6px;
+      display: none;
+    }
+    .result.show {
+      display: block;
+    }
+    .safe {
+      background: #065f46;
+      border: 1px solid #10b981;
+    }
+    .suspicious {
+      background: #78350f;
+      border: 1px solid #f59e0b;
+    }
+    .scam {
+      background: #7f1d1d;
+      border: 1px solid #ef4444;
+    }
+    .loading {
+      text-align: center;
+      padding: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2 style="margin: 0 0 12px 0;">🔍 Wallet Checker</h2>
+    <input type="text" id="addressInput" placeholder="Enter wallet address (0x...)" />
+    <select id="chainSelect">
+      <option value="ETH">Ethereum</option>
+      <option value="BSC">Binance Smart Chain</option>
+      <option value="POLYGON">Polygon</option>
+    </select>
+    <button id="checkBtn">Check Wallet</button>
+    <div id="loading" class="loading" style="display: none;">Checking...</div>
+    <div id="result" class="result"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
+

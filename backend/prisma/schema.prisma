@@ -1,0 +1,41 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model ScamWallet {
+  id          String   @id @default(uuid())
+  address     String   @unique
+  chain       String   // ETH, BSC, POLYGON
+  riskLevel   String   // SAFE, SUSPICIOUS, SCAM
+  reason      String[]
+  source      String   // INTERNAL, BLACKLIST, etc.
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([address])
+  @@index([chain])
+  @@index([riskLevel])
+}
+
+model WalletCheck {
+  id          String   @id @default(uuid())
+  address     String
+  chain       String
+  checkedAt   DateTime @default(now())
+  riskScore   String?
+  balance     String?  // Native balance in wei
+  txCount     Int?
+
+  @@index([address])
+  @@index([chain])
+  @@index([checkedAt])
+}
+
